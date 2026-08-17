@@ -1,0 +1,10 @@
+#!/usr/bin/bash
+
+columns=$(tput cols)
+lines=$(tput lines)
+
+if [[ "$columns" -ge 120 && "$lines" -ge 20 ]]; then
+    fastfetch --config ~/.config/fastfetch/config.jsonc
+else
+    fastfetch --config ~/.config/fastfetch/config_small.jsonc
+fi

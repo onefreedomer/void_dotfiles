@@ -1,0 +1,67 @@
+{
+    "logo": {
+        "type": "builtin",
+        "source": "void_small",
+        "padding": {
+            "top": 0,
+            "left": 0,
+            "right": 1
+        },
+        "color": {
+            "1": "green",
+            "2": "white"
+        },
+        "position": "left"
+    },
+    "display": {
+        "separator": "≡",
+        "key": {
+            "width": 13,
+            "type": "string",
+            "paddingLeft": 2
+        }
+    },
+    "modules": [
+        {
+            "type": "command",
+            "key": " ",
+            "shell": "/bin/bash",
+            "text": "~/.config/fastfetch/title 0 '\\033[32m'",
+            "format": "{result}"
+        },
+        {
+            "type": "os",
+            "key": "{#green}{icon} OS{#}   ",
+            "format": "{pretty-name} {arch}"
+        },
+        {
+            "type": "disk",
+            "key": "{#green}{icon} Age{#}  ",
+            "folders": ["/"],
+            "format": "{days} day(s)"
+        },
+        {
+            "type": "cpu",
+            "key": "{#green}{icon} CPU{#}  ",
+            "format": "{name}"
+        },
+        {
+            "type": "gpu",
+            "key": "{#green}{icon} GPU{#}  ",
+			"format": "{vendor} {name}"
+        },
+        {
+            "type": "memory",
+            "key": "{#green}{icon} RAM{#}  "
+        },
+        {
+            "type": "custom",
+            "format": "╰──────────────────────────────────────────────────╯"
+        },
+        {
+            "type": "packages",
+            "key": "{#green}{icon} PKG{#}  ",
+            "format": "{xbps} (xbps), {flatpak-all} (flatpak)"
+        }
+    ]
+}

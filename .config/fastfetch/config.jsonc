@@ -1,0 +1,91 @@
+{
+    "logo": {
+        "type": "builtin",
+        "source": "void",
+        "padding": {
+            "top": 0,
+            "left": 0,
+            "right": 1
+        },
+        "color": {
+            "1": "green",
+            "2": "white"
+        },
+        "position": "left"
+    },
+    "display": {
+        "separator": "≡",
+        "key": {
+            "width": 19,
+            "type": "string",
+            "paddingLeft": 2
+        }
+    },
+    "modules": [
+        {
+            "type": "command",
+            "key": " ",
+            "shell": "/bin/bash",
+            "text": "~/.config/fastfetch/title 1 '\\033[32m'",
+            "format": "{result}"
+        },
+        {
+            "type": "host",
+            "key": "{#green}{icon} Machine{#}   "
+        },
+        {
+            "type": "os",
+            "key": "{#green}{icon} OS{#}        ",
+            "format": "{pretty-name} {arch}"
+        },
+        {
+            "type": "kernel",
+            "key": "{#green}{icon} Kernel{#}    "
+        },
+        {
+            "type": "disk",
+            "key": "{#green}{icon} OS Age{#}    ",
+            "folders": ["/"],
+            "format": "{days} days"
+        },
+        {
+            "type": "shell",
+            "key": "{#green}{icon} Shell{#}     "
+        },
+        {
+            "type": "custom",
+            "format": "╭──────────────────────────────────────────────────────── {#green}Hardware{#} ─╮"
+        },
+        {
+            "type": "custom",
+            "format": "╰───────────────────────────────────────────────────────────────────╯"
+        },
+        {
+            "type": "cpu",
+            "key": "{#green}{icon} CPU{#}       ",
+            "format": "{name} @ {freq-max} "
+        },
+        {
+            "type": "gpu",
+            "key": "{#green}{icon} GPU{#}       "
+        },
+        {
+            "type": "memory",
+            "key": "{#green}{icon} RAM{#}       "
+        },
+        {
+            "type": "disk",
+            "key": "{#green}{icon} Disk (/){#}  ",
+            "format": "{size-used} / {size-total} ({size-percentage}) ({filesystem})"
+        },
+        {
+            "type": "custom",
+            "format": "╰───────────────────────────────────────────────────────────────────╯"
+        },
+        {
+            "type": "packages",
+            "key": "{#green}{icon} Packages{#}  ",
+            "format": "{xbps} (xbps), {flatpak-all} (flatpak)"
+        }
+    ]
+}

@@ -1,0 +1,138 @@
+config_version = 8
+
+[accessibility]
+ui_scale = 1.1
+
+[backdrop]
+blur_intensity = 0.29999999329447746
+enabled = true
+tint_intensity = 0.44999998994171619
+
+[bar.default]
+background_opacity = 0.0
+capsule = true
+capsule_radius = 5
+capsule_thickness = 0.69999998807907104
+concave_edge_corners = false
+margin_ends = 0
+padding = 30
+panel_overlap = 1
+scale = 1.2500000111758709
+shadow = false
+start = [ "session", "launcher", "workspaces", "group:cpu", "group:gpu", "cat" ]
+center = [ "clock" ]
+end = [ "tray", "network", "volume", "battery", "notifications", "control-center" ]
+thickness = 42
+
+	[[bar.default.capsule_group]]
+	enabled = true
+	fill = "surface_variant"
+	id = "cpu"
+	members = [ "cpu", "sysmon" ]
+	padding = 6.0
+	radius = 5.0
+	
+	[[bar.default.capsule_group]]
+	enabled = true
+	fill = "surface_variant"
+	id = "gpu"
+	members = [ "ram", "temp" ]
+	padding = 6.0
+
+[control_center.calendar]
+show_events_card = false
+
+[dock]
+active_monitor_only = true
+background_opacity = 0.99999997764825821
+concave_edge_corners = false
+enabled = true
+icon_size = 52
+launcher_icon = "baseline-density-medium"
+launcher_position = "start"
+main_axis_padding = 10
+margin_edge = 10
+radius = 15
+reserve_space = false
+show_dots = true
+smart_auto_hide = true
+
+[osd.kinds]
+media = false
+
+[plugins]
+enabled = [ "noctalia/bongocat" ]
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
+    name = "official"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "community"
+
+[shell]
+app_icon_color = "secondary"
+button_borders = false
+card_borders = false
+corner_radius_scale = 2.0
+font_family = "DejaVu Sans"
+input_borders = false
+lang = "en"
+polkit_agent = true
+popup_borders = false
+screen_time_enabled = true
+settings_show_advanced = true
+
+    [shell.panel]
+    control_center_placement = "floating"
+    transparency_mode = "glass"
+    wallpaper_placement = "floating"
+
+[theme]
+custom_palette = "lexus-lfa-ts"
+mode = "dark"
+source = "custom"
+
+    [theme.templates]
+    builtin_ids = [ "gtk3", "gtk4", "kitty", "qt" ]
+    community_ids = [ "yazi" ]
+
+[wallpaper]
+directory = "/home/one/Pictures/Wallpapers"
+
+    [wallpaper.default]
+    path = "/home/one/Pictures/Wallpapers/lexus_lfa.png"
+
+    [wallpaper.last]
+    path = "/home/one/Pictures/Wallpapers/lexus_lfa.png"
+
+[widget.cat]
+audio_spectrum = true
+scale = 1.25
+tappy_mode = true
+type = "noctalia/bongocat:cat"
+use_mpris_filter = true
+
+[widget.clock]
+format = "{:%H:%M:%S}"
+scale = 1.1
+
+[widget.cpu]
+stat = "ram_used"
+
+[widget.sysmon_1]
+stat = "cpu_temp"
+
+[widget.ram]
+stat = "gpu_vram"
+ 
+[widget.sysmon]
+display = "graph"
+stat = "cpu_temp"
+ 
+[widget.temp]
+display = "graph"
+stat = "gpu_temp"

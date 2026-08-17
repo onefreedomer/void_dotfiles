@@ -1,0 +1,6 @@
+#!/usr/bin/sh
+
+dbus-run-session -- sh -c '
+	pipewire >> "$HOME/.cache/pipewire.log" 2>&1 &
+	exec niri --session >> "$HOME/.cache/niri.log" 2>&1
+'

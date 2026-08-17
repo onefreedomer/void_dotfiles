@@ -1,0 +1,32 @@
+#!/usr/bin/bash
+
+frame="╭─"
+
+# Values of '$1': '1' corresponds to a long line, '0' to a short.
+if [ $1 -eq 1 ]; then
+    line_len=62
+else
+    line_len=45
+fi
+
+user="$(whoami)"
+host="$(hostname)"
+
+# '$2' have to be escape sequence for color
+name="$2$user\033[0m@$2$host\033[0m"
+name_len=$((${#user} + ${#host} + 1))
+
+if [[ "$name_len" -gt "$line_len" ]] && [[ $1 -eq 1 ]]; then
+    echo -e "╭───────────────────────────────────────────────────────────────────╮\n"
+    exit 0
+elif [[ "$name_len" -gt "$line_len" ]] && [[ $1 -eq 0 ]]; then
+    echo -e "╭──────────────────────────────────────────────────╮\n"
+    exit 0
+fi
+
+for (( i=0; i <= line_len - name_len; i++ )); do
+    frame="$frame─"
+done
+frame="$frame $name ─╮\n"
+
+echo -e "$frame"
